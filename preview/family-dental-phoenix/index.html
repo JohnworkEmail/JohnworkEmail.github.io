@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Family Dental Phoenix — Modern Family, Restorative &amp; Cosmetic Dentistry</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --surface-soft: #f2f4f1;
+      --ink: #12211c;
+      --ink-2: #465750;
+      --muted: #6e7f78;
+      --accent: #1d4e3f;
+      --accent-soft: #e6f0ec;
+      --line: rgba(18, 33, 28, 0.09);
+      --shadow: 0 18px 50px rgba(18, 33, 28, 0.06), 0 2px 8px rgba(18, 33, 28, 0.03);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.65;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 44px); }
+
+    /* Clean Top Bar */
+    .topbar {
+      background: var(--ink); color: rgba(255,255,255,0.86); font-size: 12.5px;
+      padding: 9px 0;
+    }
+    .topbar-inner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .topbar a { color: #ffffff; text-decoration: none; font-weight: 600; }
+
+    /* Single-line Clean Navigation */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 250, 248, 0.88);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink);
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-family: "Instrument Serif", serif; font-size: 20px;
+    }
+    .brand-name { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; white-space: nowrap; transition: color 0.25s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 22px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; font-family: inherit;
+      transition: transform 0.35s var(--ease), background 0.25s, box-shadow 0.35s var(--ease);
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(29, 78, 63, 0.18); }
+    .btn-primary:hover { background: #153c30; transform: translateY(-1.5px); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover { background: var(--surface-soft); border-color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: clamp(48px, 7vw, 92px) 0; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; background: var(--accent-soft);
+      color: var(--accent); font-size: 12.5px; font-weight: 600; margin-bottom: 20px;
+    }
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif; font-weight: 400;
+      font-size: clamp(42px, 5.4vw, 66px); line-height: 1.06; letter-spacing: -0.02em;
+      margin: 0 0 20px; color: var(--ink);
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub { font-size: 16px; color: var(--ink-2); max-width: 500px; margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .trust-row {
+      display: flex; flex-wrap: wrap; gap: 20px; padding-top: 20px;
+      border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); font-weight: 500;
+    }
+
+    /* Interactive Appointment Request Card */
+    .appt-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+      padding: 28px; box-shadow: var(--shadow);
+    }
+    .appt-card h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .appt-card .sub { margin: 0 0 20px; font-size: 13.5px; color: var(--muted); }
+    .chip-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--ink-2); font-size: 13px; font-weight: 500;
+      cursor: pointer; font-family: inherit; transition: all 0.25s var(--ease);
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    input, select {
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--ink); font-family: inherit; font-size: 14px; outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus { border-color: var(--accent); background: #fff; }
+    .appt-note { font-size: 12px; color: var(--muted); margin: 12px 0 0; text-align: center; }
+
+    /* Sections */
+    section { padding: clamp(64px, 7.5vw, 96px) 0; border-bottom: 1px solid var(--line); }
+    .sec-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .sec-title {
+      font-family: "Instrument Serif", Georgia, serif; font-weight: 400;
+      font-size: clamp(32px, 4vw, 48px); line-height: 1.1; margin: 0 0 12px;
+    }
+    .sec-sub { font-size: 15.5px; color: var(--ink-2); max-width: 580px; margin: 0 0 40px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 26px; transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card-tag { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+    .card h3 { margin: 0 0 10px; font-size: 19px; letter-spacing: -0.02em; }
+    .card p { margin: 0 0 16px; font-size: 14px; color: var(--ink-2); }
+    .service-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; font-size: 13.5px; color: var(--ink-2); }
+    .service-list li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    /* Doctors */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .doc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .doc-initials {
+      width: 48px; height: 48px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; font-weight: 700; font-size: 15px; margin-bottom: 14px;
+    }
+    .doc-card h3 { margin: 0 0 4px; font-size: 16px; }
+    .doc-role { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+    .doc-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Location & Hours */
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .visit-box { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+    .hours-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .hours-row:last-child { border-bottom: 0; }
+
+    footer { padding: 36px 0 84px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    /* Tasteful Redesign Concept Badge */
+    .concept-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 100;
+      background: rgba(18, 33, 28, 0.92); color: #fff; backdrop-filter: blur(14px);
+      padding: 10px 18px; border-radius: 999px; font-size: 12.5px;
+      display: flex; align-items: center; gap: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+      max-width: calc(100vw - 24px); white-space: nowrap;
+    }
+    .concept-bar a { color: #a7f3d0; font-weight: 600; text-decoration: none; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .grid-3, .grid-4, .visit-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 540px) {
+      .field-grid { grid-template-columns: 1fr; }
+      .concept-bar { white-space: normal; text-align: center; border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>2401 W Glendale Ave Ste 102, Phoenix, AZ 85021 · Mon–Thu 9 AM–5 PM · Fri 9 AM–12 PM</span>
+      <a href="tel:6028641119">Call (602) 864-1119</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">F</span>
+        <span class="brand-name">Family Dental Phoenix</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#team">Our Doctors</a>
+        <a href="#insurance">Insurance</a>
+        <a href="#visit">Location &amp; Hours</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:6028641119" class="btn btn-ghost">(602) 864-1119</a>
+        <a href="#book" class="btn btn-primary">Book Appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Serving Phoenix Families · Accepting New Patients</div>
+          <h1>Gentle, modern dental care for <em>every generation.</em></h1>
+          <p class="hero-sub">
+            From routine cleanings and digital X-rays to dental implants, crowns, clear aligners, and same-day emergency care—trusted Phoenix dentistry under one calm roof.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:6028641119" class="btn btn-primary">Call (602) 864-1119 →</a>
+            <a href="#services" class="btn btn-ghost">Explore Treatments</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ Most Insurance Plans Accepted</span>
+            <span>✓ Same-Day Emergency Care</span>
+            <span>✓ Major Credit Cards Welcome</span>
+          </div>
+        </div>
+
+        <div class="appt-card" id="book">
+          <h2>Request Your Visit</h2>
+          <p class="sub">Pick your care type and preferred day—our front desk confirms promptly.</p>
+          <span class="chip-label">1. Type of visit</span>
+          <div class="chips" id="visitType">
+            <button type="button" class="chip active" onclick="pickChip(this,'Cleaning & Exam')">Cleaning &amp; Exam</button>
+            <button type="button" class="chip" onclick="pickChip(this,'Emergency Care')">Emergency</button>
+            <button type="button" class="chip" onclick="pickChip(this,'Implants / Crowns')">Implants &amp; Crowns</button>
+            <button type="button" class="chip" onclick="pickChip(this,'Clear Aligners / Veneers')">Cosmetic</button>
+          </div>
+          <div class="field-grid">
+            <input id="pName" type="text" placeholder="Your Full Name" />
+            <input id="pPhone" type="tel" placeholder="Phone Number" />
+          </div>
+          <div class="field-grid">
+            <select id="pDay">
+              <option>Preferred: Mon – Thu (9 AM – 5 PM)</option>
+              <option>Preferred: Friday Morning (9 AM – 12 PM)</option>
+              <option>Urgent / Earliest Available</option>
+            </select>
+            <select id="pStatus">
+              <option>New Patient</option>
+              <option>Returning Patient</option>
+            </select>
+          </div>
+          <a id="sendApptBtn" href="mailto:staff@familydentalaz.com?subject=Appointment%20Request" class="btn btn-primary" style="width:100%;" onclick="prepAppt(event)">Request Appointment →</a>
+          <p class="appt-note">Or call our Phoenix office directly at <strong>(602) 864-1119</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="container">
+        <div class="sec-kicker">Comprehensive Care</div>
+        <h2 class="sec-title">Preventive, restorative &amp; cosmetic dentistry.</h2>
+        <p class="sec-sub">Clear treatment plans, comfortable visits, and modern digital diagnostics tailored to children, adults, and seniors.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-tag">01 / PREVENTIVE</div>
+            <h3>Preventive &amp; Family Care</h3>
+            <p>Keep smiles healthy year-round with thorough exams and gentle hygiene.</p>
+            <ul class="service-list">
+              <li>Cleanings &amp; Comprehensive Oral Exams</li>
+              <li>Digital X-Rays &amp; Oral Cancer Screenings</li>
+              <li>Periodontal Care, Scaling &amp; Root Planing</li>
+              <li>Dental Sealants, Fluoride &amp; Extractions</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-tag">02 / RESTORATIVE</div>
+            <h3>Restorative &amp; Emergency</h3>
+            <p>Durable, natural-looking repairs that restore comfort and function.</p>
+            <ul class="service-list">
+              <li>Tooth-Colored Fillings, Inlays &amp; Onlays</li>
+              <li>Crowns, Bridges &amp; Dental Implants</li>
+              <li>Full &amp; Partial Dentures</li>
+              <li>Root Canal Therapy &amp; Emergency Dentistry</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-tag">03 / COSMETIC</div>
+            <h3>Cosmetic Dentistry</h3>
+            <p>Subtle, confident smile enhancements designed around your natural features.</p>
+            <ul class="service-list">
+              <li>Clear Aligners</li>
+              <li>Custom Dental Veneers</li>
+              <li>Natural Tooth-Colored Restorations</li>
+              <li>Personalized Smile Consultations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="container">
+        <div class="sec-kicker">Our Phoenix Team</div>
+        <h2 class="sec-title">Experienced doctors who take time to listen.</h2>
+        <p class="sec-sub">Friendly, unhurried appointments with a team dedicated to long-term family care.</p>
+        <div class="grid-4">
+          <div class="doc-card">
+            <div class="doc-initials">AW</div>
+            <h3>Dr. Aaron Wildung, DDS</h3>
+            <div class="doc-role">Practice Owner &amp; Dentist</div>
+            <p>Leading patient-centered family, restorative, and comprehensive dental care in Phoenix.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-initials">TF</div>
+            <h3>Dr. Tyler A. Fix, DMD, MA</h3>
+            <div class="doc-role">Associate Dentist</div>
+            <p>Focused on gentle preventive, restorative, and modern patient education.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-initials">SF</div>
+            <h3>Dr. Stephen Folson, DDS, MS</h3>
+            <div class="doc-role">Dentist</div>
+            <p>Decades of clinical expertise providing dependable care for complex dental needs.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-initials">MG</div>
+            <h3>Megan G.</h3>
+            <div class="doc-role">Dental Office Manager</div>
+            <p>Helping families navigate scheduling, insurance verification, and stress-free visits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="insurance" style="background:var(--surface-soft);">
+      <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;">
+        <div style="max-width:620px;">
+          <div class="sec-kicker">Insurance &amp; Payment</div>
+          <h2 class="sec-title" style="margin-bottom:8px;">Transparent billing, zero surprises.</h2>
+          <p style="margin:0;color:var(--ink-2);">We accept most major dental insurance plans and credit cards. Call our front desk and we will gladly check your benefits before your appointment.</p>
+        </div>
+        <a href="tel:6028641119" class="btn btn-primary">Verify Insurance: (602) 864-1119</a>
+      </div>
+    </section>
+
+    <section id="visit" style="border-bottom:0;">
+      <div class="container visit-grid">
+        <div class="visit-box">
+          <div class="sec-kicker">Visit Our Office</div>
+          <h3 style="margin:0 0 10px;font-size:24px;">Family Dental Phoenix</h3>
+          <p style="color:var(--ink-2);margin:0 0 18px;">2401 W Glendale Ave Ste 102<br/>Phoenix, AZ 85021</p>
+          <p style="margin:0 0 8px;"><strong>Phone:</strong> <a href="tel:6028641119" style="color:var(--accent);">(602) 864-1119</a></p>
+          <p style="margin:0;"><strong>Email:</strong> <a href="mailto:staff@familydentalaz.com" style="color:var(--accent);">staff@familydentalaz.com</a></p>
+        </div>
+        <div class="visit-box">
+          <div class="sec-kicker">Office Hours</div>
+          <div class="hours-row"><span>Monday – Thursday</span><strong>9:00 AM – 5:00 PM</strong></div>
+          <div class="hours-row"><span>Friday</span><strong>9:00 AM – 12:00 PM</strong></div>
+          <div class="hours-row"><span>Saturday – Sunday</span><span>Closed</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container">
+    <footer>
+      <span>© 2026 Family Dental Phoenix · 2401 W Glendale Ave Ste 102, Phoenix, AZ 85021</span>
+      <span>(602) 864-1119 · staff@familydentalaz.com</span>
+    </footer>
+  </div>
+
+  <div class="concept-bar">
+    <span>Redesign preview for Family Dental Phoenix · Crafted by <a href="https://johnworkemail.github.io" target="_blank" rel="noopener">Jhon Studio</a></span>
+  </div>
+
+  <script>
+    let chosenVisit = "Cleaning & Exam";
+    function pickChip(btn, val) {
+      chosenVisit = val;
+      document.querySelectorAll("#visitType .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    function prepAppt(e) {
+      const name = document.getElementById("pName").value.trim() || "(Name)";
+      const phone = document.getElementById("pPhone").value.trim() || "(Phone)";
+      const day = document.getElementById("pDay").value;
+      const status = document.getElementById("pStatus").value;
+      const subj = `Appointment Request: ${chosenVisit} (${status})`;
+      const body = `Hi Family Dental Phoenix,\n\nI would like to request an appointment:\n- Name: ${name}\n- Phone: ${phone}\n- Patient Type: ${status}\n- Visit Type: ${chosenVisit}\n- ${day}\n\nThank you!`;
+      document.getElementById("sendApptBtn").href = `mailto:staff@familydentalaz.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    }
+  </script>
+</body>
+</html>

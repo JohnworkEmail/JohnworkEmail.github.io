@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nibble NQ — Northern Quarter Cake Shop, Cafe &amp; Corporate Catering, Manchester</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfaf7; --surface: #ffffff; --blush: #f9edf1;
+      --ink: #1a1517; --ink-2: #54494e; --muted: #82767b;
+      --berry: #b83260; --line: rgba(26,21,23,0.09); --shadow: 0 20px 50px rgba(26,21,23,0.06);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Plus Jakarta Sans", -apple-system, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.6; overflow-x: hidden; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+
+    header { position: sticky; top: 0; z-index: 50; background: rgba(253,250,247,0.92); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    .nav { height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; }
+    .nav-links a:hover { color: var(--berry); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid transparent; font-family: inherit; white-space: nowrap; transition: transform 0.35s var(--ease), background 0.25s; }
+    .btn-berry { background: var(--berry); color: #fff; }
+    .btn-berry:hover { background: #98254d; transform: translateY(-1.5px); }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--ink); background: #fff; }
+
+    .hero { padding: clamp(46px, 6.5vw, 84px) 0 54px; text-align: center; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--blush) 0%, var(--bg) 100%); }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--berry); font-size: 12px; font-weight: 700; margin-bottom: 18px; }
+    h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(44px, 6vw, 68px); line-height: 1.04; margin: 0 auto 18px; max-width: 780px; }
+    h1 em { font-style: italic; color: var(--berry); }
+    .hero-sub { font-size: 16px; color: var(--ink-2); max-width: 560px; margin: 0 auto 28px; }
+    .hero-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .hero-meta { font-size: 13px; color: var(--muted); }
+
+    section { padding: clamp(56px, 7vw, 86px) 0; border-bottom: 1px solid var(--line); }
+    .sec-title { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(32px, 4.4vw, 48px); font-weight: 400; margin: 0 0 12px; }
+    .sec-sub { font-size: 15px; color: var(--ink-2); max-width: 560px; margin: 0 0 28px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow); }
+    .card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+    .card p { margin: 0 0 16px; font-size: 14px; color: var(--ink-2); }
+    .price-row { display: flex; justify-content: space-between; align-items: center; }
+    .price { font-size: 22px; font-weight: 800; color: var(--berry); }
+
+    .cat-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .cat-item { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .cat-item h3 { margin: 0 0 6px; font-size: 17px; }
+    .cat-item p { margin: 0; font-size: 14px; color: var(--ink-2); }
+
+    footer { padding: 30px 0 84px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .concept-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 100; background: rgba(26,21,23,0.94); color: #fff; backdrop-filter: blur(14px); padding: 10px 18px; border-radius: 999px; font-size: 12.5px; box-shadow: 0 12px 32px rgba(0,0,0,0.22); max-width: calc(100vw - 24px); white-space: nowrap; }
+    .concept-bar a { color: #f9a8d4; font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 860px) { .grid-3, .cat-list { grid-template-columns: 1fr; } .nav-links { display: none; } .concept-bar { white-space: normal; text-align: center; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Nibble NQ</a>
+      <nav class="nav-links">
+        <a href="#boxes">Cake Boxes</a>
+        <a href="#catering">Corporate Catering</a>
+        <a href="#visit">Northern Quarter</a>
+      </nav>
+      <a href="mailto:lauren@nibblenq.com?subject=Catering%20%2F%20Custom%20Order%20Enquiry" class="btn btn-berry">Enquire Now</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container">
+        <span class="pill">36 Oldham Street, Northern Quarter, Manchester · Independent Female-Owned</span>
+        <h1>Handmade cakes, brunch &amp; <em>Manchester office catering.</em></h1>
+        <p class="hero-sub">All-day brunch, vegan &amp; gluten-free postal cake boxes, and standout corporate catering platters—crafted fresh on Oldham Street with zero fussy popups.</p>
+        <div class="hero-btns">
+          <a href="#boxes" class="btn btn-berry">Shop Cake Boxes →</a>
+          <a href="#catering" class="btn btn-outline">Explore Corporate Catering</a>
+        </div>
+        <div class="hero-meta">Thu–Mon 9:00 AM – 4:00 PM (Closed Tue–Wed) · 0161 923 4845</div>
+      </div>
+    </div>
+
+    <section id="boxes">
+      <div class="container">
+        <h2 class="sec-title">Popular Postal Cake &amp; Brownie Boxes</h2>
+        <p class="sec-sub">Inclusive bakes everyone in the office can actually enjoy—gluten-free, vegan, or build your own box.</p>
+        <div class="grid-3">
+          <div class="card"><div><h3>Build Your Own Cake Box</h3><p>Mix and match your favourite Northern Quarter bakes fresh from our kitchen.</p></div><div class="price-row"><span class="price">£25.00</span><a href="mailto:onlineshop@nibblenq.com?subject=Build%20Your%20Own%20Cake%20Box" class="btn btn-outline">Order →</a></div></div>
+          <div class="card"><div><h3>Gluten Free Brownie Box</h3><p>Rich, fudgy handmade brownies crafted 100% gluten-free.</p></div><div class="price-row"><span class="price">£25.00</span><a href="mailto:onlineshop@nibblenq.com?subject=Gluten%20Free%20Brownie%20Box" class="btn btn-outline">Order →</a></div></div>
+          <div class="card"><div><h3>Gluten Free Cake Box</h3><p>Assorted seasonal handmade slices—perfect for gifting or teams.</p></div><div class="price-row"><span class="price">£24.00</span><a href="mailto:onlineshop@nibblenq.com?subject=Gluten%20Free%20Cake%20Box" class="btn btn-outline">Order →</a></div></div>
+          <div class="card"><div><h3>Vegan Cake Box</h3><p>Bold plant-based flavours with zero compromise on texture.</p></div><div class="price-row"><span class="price">£22.50</span><a href="mailto:onlineshop@nibblenq.com?subject=Vegan%20Cake%20Box" class="btn btn-outline">Order →</a></div></div>
+          <div class="card"><div><h3>Vegan &amp; Gluten Free Box</h3><p>Our inclusive hero box covering both vegan and GF dietary needs.</p></div><div class="price-row"><span class="price">£27.00</span><a href="mailto:onlineshop@nibblenq.com?subject=Vegan%20%26%20GF%20Cake%20Box" class="btn btn-outline">Order →</a></div></div>
+          <div class="card"><div><h3>"Girls Can" Merch &amp; Gifts</h3><p>Mugs, tote bags &amp; tea towels (£12) plus cards (£2) &amp; stickers.</p></div><div class="price-row"><span class="price">£12.00</span><a href="mailto:onlineshop@nibblenq.com?subject=Merch%20Order" class="btn btn-outline">Shop →</a></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catering">
+      <div class="container">
+        <h2 class="sec-title">Corporate &amp; Event Catering (Manchester)</h2>
+        <p class="sec-sub">Browse packages right on your phone—no squinting at heavy PDFs.</p>
+        <div class="cat-list">
+          <div class="cat-item"><h3>The Total Package &amp; The Extra Package</h3><p>Full office lunch &amp; sweet spreads for client pitches, shoots, and team celebrations.</p></div>
+          <div class="cat-item"><h3>The Brunch Buffet</h3><p>Northern Quarter breakfast classics delivered ready to serve for morning meetings.</p></div>
+          <div class="cat-item"><h3>Build Your Own Bagel Bar</h3><p>Fresh bagels with savoury spreads, fillings, and dietary-friendly options.</p></div>
+          <div class="cat-item"><h3>Artisanal Charcuterie Boards</h3><p>Statement grazing boards for launches, press days, and holiday office parties.</p></div>
+        </div>
+        <div style="margin-top:24px;">
+          <a href="mailto:lauren@nibblenq.com?subject=Corporate%20Catering%20Quote%20Enquiry" class="btn btn-berry">Request Catering Quote with Lauren →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" style="border-bottom:0;">
+      <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+        <div>
+          <h2 class="sec-title" style="margin-bottom:6px;">36 Oldham Street, Manchester M1 1JN</h2>
+          <p style="margin:0;color:var(--ink-2);">Thursday – Monday 9:00 AM – 4:00 PM · Phone: <strong>0161 923 4845</strong> · Wholesale &amp; Custom Orders: <strong>lauren@nibblenq.com</strong></p>
+        </div>
+        <a href="tel:01619234845" class="btn btn-outline">Call Cafe</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="container"><footer><span>© 2026 Nibble NQ · Northern Quarter, Manchester</span><span>lauren@nibblenq.com · 0161 923 4845</span></footer></div>
+  <div class="concept-bar">Clean Mobile Catering &amp; Shop Preview for Nibble NQ · Crafted by <a href="https://johnworkemail.github.io" target="_blank" rel="noopener">Jhon Studio</a></div>
+</body>
+</html>

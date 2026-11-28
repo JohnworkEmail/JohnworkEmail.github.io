@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Oasis Day Spa &amp; Nails — Escarpment Village, Austin TX</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5; --surface: #ffffff; --soft: #f2ede6;
+      --ink: #1e1b18; --ink-2: #575049; --muted: #847a70;
+      --sage: #365949; --sage-soft: #e9f0ec; --line: rgba(30,27,24,0.09);
+      --shadow: 0 20px 50px rgba(30,27,24,0.06);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Plus Jakarta Sans", -apple-system, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.6; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+
+    header { position: sticky; top: 0; z-index: 50; background: rgba(250,248,245,0.92); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    .nav { height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { font-family: "Cormorant Garamond", Georgia, serif; font-size: 25px; font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: 0.01em; white-space: nowrap; }
+    .nav-links { display: flex; gap: 24px; font-size: 13.5px; font-weight: 500; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; }
+    .nav-links a:hover { color: var(--sage); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; font-family: inherit;
+      white-space: nowrap; transition: transform 0.35s var(--ease), background 0.25s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-sage { background: var(--sage); color: #fff; }
+    .btn-sage:hover { background: #284538; transform: translateY(-1.5px); }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--ink); background: #fff; }
+
+    .hero { padding: clamp(44px, 6.5vw, 84px) 0 48px; text-align: center; border-bottom: 1px solid var(--line); }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--sage-soft); color: var(--sage); font-size: 12px; font-weight: 600; margin-bottom: 18px; }
+    h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(42px, 6vw, 68px); line-height: 1.04; margin: 0 auto 18px; max-width: 780px; }
+    h1 em { font-style: italic; color: var(--sage); }
+    .hero-sub { font-size: 15.5px; color: var(--ink-2); max-width: 560px; margin: 0 auto 28px; }
+    .hero-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+    .hero-meta { font-size: 13px; color: var(--muted); }
+
+    /* Interactive Tabbed Service Menu (Zero 500 Errors, Instant Mobile Tap) */
+    section { padding: clamp(54px, 7vw, 84px) 0; border-bottom: 1px solid var(--line); }
+    .menu-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+    .sec-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(32px, 4.4vw, 46px); font-weight: 500; margin: 0; line-height: 1.08; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .tab {
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
+      font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; font-family: inherit;
+      transition: all 0.25s var(--ease);
+    }
+    .tab.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .item {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px;
+      display: flex; justify-content: space-between; align-items: start; gap: 14px;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s;
+    }
+    .item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .item h3 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+    .item p { margin: 0; font-size: 13px; color: var(--muted); }
+    .price { font-size: 18px; font-weight: 700; color: var(--sage); white-space: nowrap; }
+
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .box { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+    .hr-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .hr-row:last-child { border-bottom: 0; }
+
+    footer { padding: 30px 0 84px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .concept-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 100;
+      background: rgba(30,27,24,0.93); color: #fff; backdrop-filter: blur(14px);
+      padding: 10px 18px; border-radius: 999px; font-size: 12.5px; box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+      max-width: calc(100vw - 24px); white-space: nowrap;
+    }
+    .concept-bar a { color: #a7f3d0; font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 820px) {
+      .menu-grid, .visit-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .concept-bar { white-space: normal; text-align: center; border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Oasis Day Spa &amp; Nails</a>
+      <nav class="nav-links">
+        <a href="#menu">Service Menu</a>
+        <a href="#visit">Hours &amp; Location</a>
+      </nav>
+      <div style="display:flex;gap:8px;">
+        <a href="tel:5123017188" class="btn btn-outline">512-301-7188</a>
+        <a href="https://booking.gocheckin.net/v2/14245" target="_blank" rel="noopener" class="btn btn-sage">Book Online</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container">
+        <span class="pill">Escarpment Village · 5900 W Slaughter Ln #440, Austin</span>
+        <h1>A calm sanctuary for <em>nails, facials &amp; head spa.</em></h1>
+        <p class="hero-sub">Organic botanical pedicures, Japanese-style head spa rituals, SNS dip, Shellac gel, lashes, and gentle waxing—with instant mobile booking.</p>
+        <div class="hero-btns">
+          <a href="https://booking.gocheckin.net/v2/14245" target="_blank" rel="noopener" class="btn btn-sage">Book Appointment Online →</a>
+          <a href="#menu" class="btn btn-outline">View Mobile Service Menu</a>
+        </div>
+        <div class="hero-meta">Mon–Fri 9 AM–7 PM · Sat 9 AM–6 PM · Sun 11 AM–5 PM · (512) 301-7188</div>
+      </div>
+    </div>
+
+    <section id="menu">
+      <div class="container">
+        <div class="menu-head">
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--sage);margin-bottom:6px;">Mobile-First Digital &amp; QR Menu</div>
+            <h2 class="sec-title">Service Menu &amp; Pricing</h2>
+          </div>
+          <a href="https://booking.gocheckin.net/v2/14245" target="_blank" rel="noopener" class="btn btn-sage">Reserve Your Spot →</a>
+        </div>
+        <div class="tabs" id="menuTabs"></div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section id="visit" style="border-bottom:0;">
+      <div class="container visit-grid">
+        <div class="box">
+          <div style="font-size:12px;font-weight:700;color:var(--sage);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Visit Us in South Austin</div>
+          <h3 style="margin:0 0 8px;font-size:22px;">Oasis Day Spa &amp; Nails</h3>
+          <p style="margin:0 0 14px;color:var(--ink-2);">Escarpment Village<br/>5900 W Slaughter Ln #440, Austin, TX 78749</p>
+          <p style="margin:0 0 6px;"><strong>Phone:</strong> <a href="tel:5123017188" style="color:var(--sage);">(512) 301-7188</a></p>
+          <p style="margin:0;"><strong>Booking:</strong> <a href="https://booking.gocheckin.net/v2/14245" target="_blank" rel="noopener" style="color:var(--sage);">Online via GoCheckIn ↗</a></p>
+        </div>
+        <div class="box">
+          <div style="font-size:12px;font-weight:700;color:var(--sage);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Hours of Operation</div>
+          <div class="hr-row"><span>Monday – Friday</span><strong>9:00 AM – 7:00 PM</strong></div>
+          <div class="hr-row"><span>Saturday</span><strong>9:00 AM – 6:00 PM</strong></div>
+          <div class="hr-row"><span>Sunday</span><strong>11:00 AM – 5:00 PM</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container">
+    <footer><span>© 2026 Oasis Day Spa &amp; Nails · Austin, TX</span><span>512-301-7188</span></footer>
+  </div>
+
+  <div class="concept-bar">
+    Mobile Menu &amp; Site Preview for Oasis Day Spa · Crafted by <a href="https://johnworkemail.github.io" target="_blank" rel="noopener">Jhon Studio</a>
+  </div>
+
+  <script>
+    const MENU = {
+      "Pedicures": [
+        ["Basic Pedicure", "25 min · Add Gel +$20", "$40"],
+        ["Deluxe Spa Pedicure", "35 min · Add Gel +$20", "$49"],
+        ["Hot Stone / Ultimate Fruit Pedicure", "45 min · Lavender, Jasmine, Cucumber or Olive", "$57"],
+        ["Volcano Romance Pedicure", "52 min · Detox volcano crystals & warm massage", "$67"],
+        ["Chamomile Spa / Sunshine Quench", "55 min · Botanical soak & extended hydration", "$72"],
+        ["Organic Lemongrass & Green Tea / Jelly", "60 min · Aloe or Lavender jelly soak", "$77"],
+        ["Oasis Signature Pedicure", "62 min · Aloe Aloe or Milk & Honey ritual", "$82"],
+        ["Paradise on Earth Pedicure", "65 min · Pearl or Green Tea & Honey luxury", "$97"]
+      ],
+      "Manicures & Gel/Dip": [
+        ["Basic Manicure", "Clean cuticle care, shape & polish", "$22"],
+        ["Deluxe Spa Manicure", "Exfoliating scrub, warm towel & massage", "$29"],
+        ["Organic Manicure", "Lemongrass & Green Tea or Lavender", "$36"],
+        ["Shellac Gel Manicure", "Long-lasting high-gloss gel · French $50", "$42"],
+        ["SNS Dip Full Set", "French $60 · Tips +$5 · Take-off $10", "$52"],
+        ["Shellac Solar Full Set", "Refill $55 · Durable natural finish", "$60"],
+        ["Solar Pink & White Full Set", "Refill $65 · Classic crisp finish", "$70"],
+        ["Add-Ons", "Collagen/Paraffin/Hot Stone $8 · Chrome $10–$15 · Extra 10m Massage $17", "$8+"]
+      ],
+      "Head Spa & Facials": [
+        ["Head Spa — Refresh", "30 min · Scalp cleanse & relaxation", "$60"],
+        ["Head Spa — Harmony", "45 min · Deep scalp therapy & steam", "$75"],
+        ["Head Spa — Signature Restore", "60 min · Full scalp detox & aromatherapy", "$95"],
+        ["Head Spa — Indulgence & Massage", "90 min · Ultimate scalp & tension relief", "$135"],
+        ["Mini Facial", "30 min · Express glow refresh", "$60"],
+        ["European Facial", "60 min · Customized cleansing & hydration", "$80"],
+        ["Deep Cleansing Facial", "65 min · Extractions & calming mask", "$90"],
+        ["Microdermabrasion Facial", "60 min · Smooth skin renewal", "$100"]
+      ],
+      "Lashes, Wax & Kids": [
+        ["Eyelash Extensions — Full Set", "Refill $90 · Natural to glamorous", "$140"],
+        ["Brow / Lash Tinting", "Brows $30 · Lashes $30", "$30"],
+        ["Waxing", "Lip $10 · Brows $15 · Full Face $50+ · Bikini $60+ · Brazilian $70+", "$10+"],
+        ["Threading", "Lip $15 · Brows $20 · Full Face $55+", "$15+"],
+        ["Kid Spa (Ages 1–6)", "Mani $15 · Pedi $20 · Combo $28", "$15–$28"],
+        ["Kid Spa (Ages 7–11)", "Mani $18 · Pedi $25 · Combo $38", "$18–$38"]
+      ]
+    };
+    let activeTab = "Pedicures";
+    function renderMenu() {
+      document.getElementById("menuTabs").innerHTML = Object.keys(MENU).map(k =>
+        `<button class="tab ${k === activeTab ? "active" : ""}" onclick="activeTab='${k}';renderMenu()">${k}</button>`
+      ).join("");
+      document.getElementById("menuGrid").innerHTML = MENU[activeTab].map(([n, d, p]) => `
+        <div class="item"><div><h3>${n}</h3><p>${d}</p></div><div class="price">${p}</div></div>
+      `).join("");
+    }
+    renderMenu();
+  </script>
+</body>
+</html>

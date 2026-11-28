@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Southern Outdoor Land Management LLC — Land Clearing &amp; Tree Services in South GA &amp; North FL</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --ink: #141914;
+      --ink-2: #464e46;
+      --muted: #6c756c;
+      --forest: #1e4228;
+      --forest-soft: #e6efe8;
+      --amber: #c97f17;
+      --line: rgba(20, 25, 20, 0.09);
+      --shadow: 0 20px 50px rgba(20, 25, 20, 0.07), 0 2px 8px rgba(20, 25, 20, 0.03);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.6;
+    }
+    .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 44px); }
+
+    .topbar { background: var(--ink); color: rgba(255,255,255,0.84); font-size: 12.5px; padding: 9px 0; }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .topbar strong { color: #f5b951; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(248, 247, 244, 0.92); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 15.5px; letter-spacing: -0.02em; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--forest); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 14px;
+    }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; }
+    .nav-links a:hover { color: var(--forest); }
+    .nav-right { display: flex; gap: 10px; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 22px; border-radius: 999px; font-size: 14px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; font-family: inherit;
+      white-space: nowrap; transition: transform 0.35s var(--ease), background 0.25s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-forest { background: var(--forest); color: #fff; box-shadow: 0 8px 20px rgba(30, 66, 40, 0.2); }
+    .btn-forest:hover { background: #15311d; transform: translateY(-1.5px); }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--ink); background: #fff; }
+
+    .hero { padding: clamp(46px, 6.5vw, 86px) 0; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: clamp(28px, 4.5vw, 56px); align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: var(--forest-soft); color: var(--forest); font-size: 12px; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 { font-weight: 800; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.07; letter-spacing: -0.035em; margin: 0 0 18px; }
+    h1 span { color: var(--forest); }
+    .hero-sub { font-size: 16px; color: var(--ink-2); max-width: 500px; margin: 0 0 28px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+
+    /* Always-Visible Trust Strip (Fixes opacity:0 bug!) */
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 22px; border-top: 1px solid var(--line);
+    }
+    .trust-item strong { display: block; font-size: 13px; color: var(--ink); }
+    .trust-item span { font-size: 12px; color: var(--muted); }
+
+    /* Clean Scope Request Card */
+    .est-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+      padding: 28px; box-shadow: var(--shadow);
+    }
+    .est-card h2 { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
+    .est-card .sub { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip {
+      padding: 8px 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
+      color: var(--ink-2); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+      transition: all 0.25s var(--ease);
+    }
+    .chip.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    input, select {
+      width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--ink); font-family: inherit; font-size: 14px; outline: none;
+    }
+
+    section { padding: clamp(64px, 7vw, 94px) 0; border-bottom: 1px solid var(--line); }
+    .sec-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--forest); margin-bottom: 8px; }
+    .sec-title { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin: 0 0 12px; }
+    .sec-sub { font-size: 15.5px; color: var(--ink-2); max-width: 600px; margin: 0 0 36px; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px; }
+    .panel h3 { margin: 0 0 12px; font-size: 20px; font-weight: 800; }
+    .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; font-size: 14.5px; color: var(--ink-2); }
+    .list li::before { content: "✓ "; color: var(--forest); font-weight: 800; }
+
+    .areas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .area-tag {
+      padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+      font-size: 13px; color: var(--ink-2); font-weight: 500;
+    }
+
+    footer { padding: 34px 0 84px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    .concept-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 100;
+      background: rgba(20, 25, 20, 0.94); color: #fff; backdrop-filter: blur(14px);
+      padding: 10px 18px; border-radius: 999px; font-size: 12.5px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25); max-width: calc(100vw - 24px); white-space: nowrap;
+    }
+    .concept-bar a { color: #86efac; font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 540px) {
+      .grid-2, .trust-strip { grid-template-columns: 1fr; }
+      .concept-bar { white-space: normal; text-align: center; border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>700 Tillman St, Hahira, GA 31632 · South Georgia &amp; North Florida · <strong>24/7 Emergency Storm Service</strong></span>
+      <a href="tel:2295480084" style="color:#fff;text-decoration:none;font-weight:700;">(229) 548-0084</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand"><span class="brand-mark">SO</span><span>Southern Outdoor Land Management</span></a>
+      <nav class="nav-links">
+        <a href="#services">Site Work &amp; Trees</a>
+        <a href="#areas">Service Area</a>
+        <a href="#estimate">Free Estimate</a>
+      </nav>
+      <div class="nav-right">
+        <a href="tel:2295480084" class="btn btn-outline">(229) 548-0084</a>
+        <a href="#estimate" class="btn btn-forest">Free On-Site Estimate</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Owner-Operated · Own Equipment · Fully Insured</div>
+          <h1>Land clearing, site prep &amp; <span>heavy tree work</span> done right.</h1>
+          <p class="hero-sub">
+            From forestry mulching, grading, and pond construction to 24/7 emergency storm tree removal—trusted by contractors, builders, farms, and landowners across South Georgia &amp; North Florida.
+          </p>
+          <div class="hero-btns">
+            <a href="tel:2295480084" class="btn btn-forest">Call (229) 548-0084 →</a>
+            <a href="mailto:DannyCorbett5456@gmail.com?subject=On-Site%20Estimate%20Request" class="btn btn-outline">Email Danny Directly</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item"><strong>COI Before Mobilization</strong><span>Fully insured &amp; contractor-ready</span></div>
+            <div class="trust-item"><strong>811 Locates Every Dig</strong><span>Zero shortcuts on site safety</span></div>
+            <div class="trust-item"><strong>Self-Performed Fleet</strong><span>We own our heavy equipment</span></div>
+          </div>
+        </div>
+
+        <div class="est-card" id="estimate">
+          <h2>Request a Free On-Site Estimate</h2>
+          <p class="sub">Mon–Sat 7:00 AM – 6:00 PM · 24/7 Emergency Storm Response.</p>
+          <div class="chips" id="jobType">
+            <button type="button" class="chip active" onclick="pickJob(this,'Land Clearing / Mulching')">Land Clearing</button>
+            <button type="button" class="chip" onclick="pickJob(this,'Site Prep & Grading')">Site Prep / Grading</button>
+            <button type="button" class="chip" onclick="pickJob(this,'Tree Removal / Bucket Truck')">Tree Service</button>
+            <button type="button" class="chip" onclick="pickJob(this,'Pond / Driveway / Culvert')">Ponds &amp; Driveways</button>
+            <button type="button" class="chip" onclick="pickJob(this,'24/7 Storm Emergency')">Storm Emergency</button>
+          </div>
+          <div class="grid-2">
+            <input id="sName" type="text" placeholder="Your Name / Company" />
+            <input id="sPhone" type="tel" placeholder="Phone Number" />
+          </div>
+          <div class="grid-2">
+            <input id="sCity" type="text" placeholder="Property City (e.g. Valdosta, Lake City)" />
+            <select id="sClient">
+              <option>Landowner / Residential</option>
+              <option>General Contractor / Builder</option>
+              <option>Farm / Timber Tract</option>
+              <option>Utility / Commercial</option>
+            </select>
+          </div>
+          <a id="sBtn" href="mailto:DannyCorbett5456@gmail.com" class="btn btn-forest" style="width:100%;" onclick="prepLand()">Request Free Estimate →</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="container">
+        <div class="sec-kicker">Full-Fleet Capabilities</div>
+        <h2 class="sec-title">One crew for commercial site work &amp; tree services.</h2>
+        <p class="sec-sub">We self-perform every job with our own heavy equipment—no subcontractor runaround, COI delivered before we mobilize.</p>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Site Work &amp; Land Clearing</h3>
+            <ul class="list">
+              <li>Land Clearing &amp; Forestry Mulching</li>
+              <li>Commercial Land Clearing &amp; Right-of-Way / Easements</li>
+              <li>Site Prep &amp; Rough Grading</li>
+              <li>Demolition &amp; Debris Haul-Off</li>
+              <li>Driveways, Culverts &amp; Fence Lines</li>
+              <li>Pond Construction &amp; Drainage</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Tree Services &amp; Storm Response</h3>
+            <ul class="list">
+              <li>Hazardous &amp; Large Tree Removal</li>
+              <li>Bucket Truck Service &amp; Dead Wooding</li>
+              <li>Tree Pruning, Trimming &amp; Stump Grinding</li>
+              <li>24/7 Emergency Storm Clearing</li>
+              <li>Serving Builders, Farms, Timber Tracts &amp; Utilities</li>
+              <li>811 Utility Locates Filed on Every Job</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="areas" style="border-bottom:0;">
+      <div class="container">
+        <div class="sec-kicker">Where We Work</div>
+        <h2 class="sec-title">Serving South Georgia &amp; North Florida.</h2>
+        <p class="sec-sub">Based at 700 Tillman St, Hahira, GA 31632 — mobilizing fast across regional residential, agricultural, and commercial sites.</p>
+        <div class="areas">
+          <span class="area-tag">Valdosta, GA</span><span class="area-tag">Hahira, GA</span><span class="area-tag">Lake Park, GA</span>
+          <span class="area-tag">Quitman, GA</span><span class="area-tag">Adel, GA</span><span class="area-tag">Moultrie, GA</span>
+          <span class="area-tag">Tifton, GA</span><span class="area-tag">Thomasville, GA</span><span class="area-tag">Jasper, FL</span>
+          <span class="area-tag">Live Oak, FL</span><span class="area-tag">Lake City, FL</span><span class="area-tag">Madison, FL</span>
+          <span class="area-tag">Jacksonville, FL</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container">
+    <footer>
+      <span>© 2026 Southern Outdoor Land Management LLC · 700 Tillman St, Hahira, GA 31632</span>
+      <span>(229) 548-0084 · DannyCorbett5456@gmail.com</span>
+    </footer>
+  </div>
+
+  <div class="concept-bar">
+    Redesign preview for Southern Outdoor Land Management · Crafted by <a href="https://johnworkemail.github.io" target="_blank" rel="noopener">Jhon Studio</a>
+  </div>
+
+  <script>
+    let chosenJob = "Land Clearing / Mulching";
+    function pickJob(btn, v) {
+      chosenJob = v;
+      document.querySelectorAll("#jobType .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    function prepLand() {
+      const n = document.getElementById("sName").value.trim() || "(Name)";
+      const p = document.getElementById("sPhone").value.trim() || "(Phone)";
+      const c = document.getElementById("sCity").value.trim() || "(City)";
+      const cl = document.getElementById("sClient").value;
+      const subj = `Free Estimate Request: ${chosenJob} (${c})`;
+      const body = `Hi Danny,\n\nI'd like a free on-site estimate:\n- Name: ${n}\n- Phone: ${p}\n- Property Location: ${c}\n- Project Type: ${chosenJob}\n- Client Type: ${cl}\n`;
+      document.getElementById("sBtn").href = `mailto:DannyCorbett5456@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Elite Mobile Detailing LLC — Flat-Rate Mobile Auto Detailing in Tampa Bay</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07080a;
+      --glass: rgba(20, 22, 27, 0.72);
+      --surface: #111318;
+      --ink: #f5f6f8;
+      --ink-2: #b4bac5;
+      --muted: #7f8796;
+      --red: #e11d2e;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.6;
+      background-image: radial-gradient(800px 420px at 80% -10%, rgba(225, 29, 46, 0.14), transparent 65%);
+    }
+    .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 44px); }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 8, 10, 0.82); backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--red); }
+    .nav-links { display: flex; gap: 26px; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--muted); text-decoration: none; transition: color 0.25s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { display: flex; gap: 10px; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 22px; border-radius: 999px; font-size: 14px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; font-family: inherit;
+      white-space: nowrap; transition: transform 0.35s var(--ease), background 0.25s, border-color 0.25s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-white { background: #fff; color: #07080a; }
+    .btn-white:hover { background: #e6e8ec; transform: translateY(-1.5px); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #c51626; transform: translateY(-1.5px); }
+    .btn-outline { background: transparent; color: #fff; border-color: var(--line-strong); }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
+
+    /* Hero + Above-the-Fold Instant Builder */
+    .hero { padding: clamp(44px, 6vw, 78px) 0; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 0.96fr 1.04fr; gap: clamp(28px, 4.5vw, 56px); align-items: center; }
+    .promo {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid rgba(225, 29, 46, 0.38); background: rgba(225, 29, 46, 0.12);
+      color: #ff8e97; font-size: 12px; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 {
+      font-weight: 800; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.06;
+      letter-spacing: -0.036em; margin: 0 0 18px;
+    }
+    h1 span { color: var(--muted); }
+    .hero-sub { font-size: 16px; color: var(--ink-2); max-width: 470px; margin: 0 0 28px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+
+    /* Interactive Booking & Price Calculator */
+    .builder {
+      background: var(--glass); backdrop-filter: blur(28px);
+      border: 1px solid var(--line-strong); border-radius: 24px; padding: 26px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .builder-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .builder-top h2 { margin: 0; font-size: 18px; font-weight: 700; }
+    .flat-pill { font-size: 11px; color: var(--ink-2); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong); }
+    .lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 10px; display: block; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 18px; }
+    .pkg {
+      padding: 13px 11px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.03);
+      color: var(--ink-2); text-align: left; cursor: pointer; font-family: inherit;
+      transition: all 0.28s var(--ease);
+    }
+    .pkg strong { display: block; font-size: 13.5px; color: #fff; margin-bottom: 3px; }
+    .pkg span { font-size: 18px; font-weight: 800; color: #fff; }
+    .pkg.active { background: #fff; border-color: #fff; color: #07080a; }
+    .pkg.active strong, .pkg.active span { color: #07080a; }
+
+    .addons { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+    .addon {
+      padding: 7px 11px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,0.03);
+      color: var(--ink-2); font-size: 12.5px; font-weight: 500; cursor: pointer; font-family: inherit;
+      transition: all 0.25s var(--ease);
+    }
+    .addon.on { background: rgba(225, 29, 46, 0.18); border-color: var(--red); color: #fff; }
+
+    .promo-toggle {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 14px; border-radius: 12px; border: 1px dashed var(--line-strong);
+      margin-bottom: 18px; font-size: 13px; cursor: pointer;
+    }
+    .total-box {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 16px 18px; border-radius: 16px; background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line); margin-bottom: 14px;
+    }
+    .total-price { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; }
+    .strike { font-size: 15px; color: var(--muted); text-decoration: line-through; margin-right: 8px; }
+
+    section { padding: clamp(60px, 7vw, 90px) 0; border-bottom: 1px solid var(--line); }
+    .sec-title { font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 10px; }
+    .vip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+    .vip { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+    .vip h3 { margin: 0 0 6px; font-size: 18px; }
+    .vip .price { font-size: 28px; font-weight: 800; margin: 10px 0; }
+    .vip p { margin: 0; font-size: 14px; color: var(--ink-2); }
+
+    footer { padding: 34px 0 84px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    .concept-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 100;
+      background: rgba(255, 255, 255, 0.94); color: #07080a; backdrop-filter: blur(14px);
+      padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45); max-width: calc(100vw - 24px); white-space: nowrap;
+    }
+    .concept-bar a { color: var(--red); text-decoration: none; font-weight: 800; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .vip-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 540px) {
+      .pkg-grid { grid-template-columns: 1fr; }
+      .concept-bar { white-space: normal; text-align: center; border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand"><span class="brand-dot"></span><span>Elite Mobile Detailing</span></a>
+      <nav class="nav-links">
+        <a href="#builder">Instant Pricing</a>
+        <a href="#vip">VIP Club</a>
+        <a href="#contact">Tampa Bay Area</a>
+      </nav>
+      <div class="nav-right">
+        <a href="tel:8134447416" class="btn btn-outline">(813) 444-7416</a>
+        <a href="#builder" class="btn btn-white">Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="promo">15% OFF First Online Booking · Code: ELITE</div>
+          <h1>Showroom detailing, <span>right in your driveway.</span></h1>
+          <p class="hero-sub">
+            Transparent flat-rate pricing for any vehicle size—sedans, SUVs, or trucks. Fully mobile across Tampa Bay &amp; Central Florida, Monday through Saturday.
+          </p>
+          <div class="hero-btns">
+            <a href="tel:8134447416" class="btn btn-red">Call / Text (813) 444-7416 →</a>
+            <a href="#vip" class="btn btn-outline">VIP Maintenance Club</a>
+          </div>
+          <div class="hero-meta mono">
+            <span>✓ FLAT RATE ANY VEHICLE</span>
+            <span>✓ MON–SAT 8 AM – 6 PM</span>
+            <span>✓ TAMPA BAY &amp; CENTRAL FL</span>
+          </div>
+        </div>
+
+        <div class="builder" id="builder">
+          <div class="builder-top">
+            <h2>Build Your Detail</h2>
+            <span class="flat-pill mono">NO SUV UPCHARGES</span>
+          </div>
+
+          <span class="lbl">1. Select Package</span>
+          <div class="pkg-grid">
+            <button type="button" class="pkg" onclick="setPkg(this,'Interior or Exterior',119)">
+              <strong>Interior / Exterior</strong><span class="mono">$119</span>
+            </button>
+            <button type="button" class="pkg active" onclick="setPkg(this,'Complete Detail',210)">
+              <strong>Complete Detail</strong><span class="mono">$210</span>
+            </button>
+            <button type="button" class="pkg" onclick="setPkg(this,'Elite Detail',249)">
+              <strong>Elite Detail</strong><span class="mono">$249</span>
+            </button>
+          </div>
+
+          <span class="lbl">2. Optional Add-Ons</span>
+          <div class="addons">
+            <button type="button" class="addon" onclick="toggleAddon(this,'Pet Hair Removal',25)">+ Pet Hair ($25)</button>
+            <button type="button" class="addon" onclick="toggleAddon(this,'Stain Treatment',25)">+ Stain Treatment ($25)</button>
+            <button type="button" class="addon" onclick="toggleAddon(this,'Leather Protectant',15)">+ Leather ($15)</button>
+            <button type="button" class="addon" onclick="toggleAddon(this,'Plastic Protectant',15)">+ Plastics ($15)</button>
+            <button type="button" class="addon" onclick="toggleAddon(this,'Clay Bar & Paint Seal',75)">+ Clay &amp; Seal ($75)</button>
+          </div>
+
+          <label class="promo-toggle">
+            <span>Apply <strong>15% OFF</strong> first-time code <code class="mono">ELITE</code></span>
+            <input type="checkbox" id="usePromo" checked onchange="updateTotal()" style="width:18px;height:18px;accent-color:var(--red);" />
+          </label>
+
+          <div class="total-box">
+            <div>
+              <div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Instant Flat-Rate Total</div>
+              <div id="summaryLine" style="font-size:13px;color:var(--ink-2);">Complete Detail</div>
+            </div>
+            <div>
+              <span class="strike mono" id="origPrice">$210</span>
+              <span class="total-price mono" id="finalPrice">$179</span>
+            </div>
+          </div>
+
+          <a id="bookEmailBtn" href="mailto:elitemobiledetailingtampa@gmail.com" class="btn btn-white" style="width:100%;">Book This Detail via Email →</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="vip">
+      <div class="container">
+        <div style="font-size:12px;font-weight:700;color:#ff8e97;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">Keep It Spotless Year-Round</div>
+        <h2 class="sec-title">VIP Maintenance Club &amp; Ceramic Coatings.</h2>
+        <div class="vip-grid">
+          <div class="vip">
+            <h3>Bi-Weekly VIP</h3>
+            <div class="price mono">$110 <span style="font-size:14px;color:var(--muted);font-weight:500;">/ visit</span></div>
+            <p>Two scheduled maintenance details per month ($220) to keep daily drivers looking freshly delivered.</p>
+          </div>
+          <div class="vip">
+            <h3>Monthly VIP</h3>
+            <div class="price mono">$135 <span style="font-size:14px;color:var(--muted);font-weight:500;">/ visit</span></div>
+            <p>Consistent monthly full interior &amp; exterior refresh at your home or workplace in Tampa Bay.</p>
+          </div>
+          <div class="vip">
+            <h3>Ceramic Coating</h3>
+            <div class="price mono">Custom</div>
+            <p>Multi-year hydrophobic paint protection and gloss tailored to your paint condition—message for a quote.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container" id="contact">
+    <footer>
+      <span>© 2026 Elite Mobile Detailing LLC · Tampa Bay &amp; Central Florida</span>
+      <span>(813) 444-7416 · elitemobiledetailingtampa@gmail.com</span>
+    </footer>
+  </div>
+
+  <div class="concept-bar">
+    Redesign preview for Elite Mobile Detailing LLC · Crafted by <a href="https://johnworkemail.github.io" target="_blank" rel="noopener">Jhon Studio</a>
+  </div>
+
+  <script>
+    let pkgName = "Complete Detail";
+    let pkgPrice = 210;
+    const selectedAddons = new Map();
+    function setPkg(btn, name, price) {
+      pkgName = name; pkgPrice = price;
+      document.querySelectorAll(".pkg").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      updateTotal();
+    }
+    function toggleAddon(btn, name, price) {
+      if (selectedAddons.has(name)) { selectedAddons.delete(name); btn.classList.remove("on"); }
+      else { selectedAddons.set(name, price); btn.classList.add("on"); }
+      updateTotal();
+    }
+    function updateTotal() {
+      let sum = pkgPrice;
+      const names = [pkgName];
+      selectedAddons.forEach((v, k) => { sum += v; names.push(k); });
+      const promo = document.getElementById("usePromo").checked;
+      const finalAmt = promo ? Math.round(sum * 0.85) : sum;
+      document.getElementById("summaryLine").textContent = names.join(" + ");
+      document.getElementById("origPrice").style.display = promo ? "inline" : "none";
+      document.getElementById("origPrice").textContent = "$" + sum;
+      document.getElementById("finalPrice").textContent = "$" + finalAmt;
+      const subj = `Mobile Detail Booking: ${pkgName} ($${finalAmt})`;
+      const body = `Hi Elite Mobile Detailing,\n\nI'd like to book:\n- Package: ${pkgName} ($${pkgPrice})\n- Add-ons: ${selectedAddons.size ? [...selectedAddons.keys()].join(", ") : "None"}\n- Promo ELITE (15% off): ${promo ? "Yes" : "No"}\n- Estimated Total: $${finalAmt}\n\nVehicle & Tampa location:\nPreferred day/time (Mon–Sat 8am–6pm):\n`;
+      document.getElementById("bookEmailBtn").href = `mailto:elitemobiledetailingtampa@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    }
+    updateTotal();
+  </script>
+</body>
+</html>

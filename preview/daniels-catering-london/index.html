@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daniel's Bakery &amp; Catering — Golders Green, London NW11</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbf8f3; --surface: #ffffff; --warm: #f2eadf;
+      --ink: #231c16; --ink-2: #5b5046; --muted: #86796d;
+      --crust: #9a5b25; --line: rgba(35,28,22,0.1);
+      --shadow: 0 20px 48px rgba(35,28,22,0.07);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Plus Jakarta Sans", -apple-system, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.6; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+
+    .topbar { background: var(--ink); color: rgba(255,255,255,0.85); font-size: 12.5px; padding: 9px 0; }
+    .topbar-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(251,248,243,0.92); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    .nav { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-family: "Cormorant Garamond", Georgia, serif; font-size: 27px; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; }
+    .nav-links a:hover { color: var(--crust); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid transparent; font-family: inherit; white-space: nowrap; transition: transform 0.35s var(--ease), background 0.25s; }
+    .btn-crust { background: var(--crust); color: #fff; }
+    .btn-crust:hover { background: #7e481b; transform: translateY(-1.5px); }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--ink); background: #fff; }
+
+    .hero { padding: clamp(44px, 6.5vw, 84px) 0; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 0.96fr 1.04fr; gap: clamp(28px, 4.5vw, 56px); align-items: start; }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--warm); color: var(--crust); font-size: 12px; font-weight: 700; margin-bottom: 18px; }
+    h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: clamp(42px, 5.4vw, 62px); line-height: 1.04; margin: 0 0 18px; }
+    h1 em { font-style: italic; color: var(--crust); }
+    .hero-sub { font-size: 15.5px; color: var(--ink-2); max-width: 470px; margin: 0 0 26px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .hours-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; font-size: 13px; color: var(--ink-2); }
+    .hours-card strong { color: var(--ink); }
+
+    /* Interactive Platter Order Builder */
+    .order-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 26px; box-shadow: var(--shadow); }
+    .order-card h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
+    .order-card .sub { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+    .platter-list { display: grid; gap: 10px; margin-bottom: 18px; }
+    .platter {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 15px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg);
+    }
+    .platter h3 { margin: 0 0 2px; font-size: 14.5px; }
+    .platter span { font-size: 12.5px; color: var(--muted); }
+    .qty { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .qbtn {
+      width: 28px; height: 28px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
+      font-size: 16px; font-weight: 700; cursor: pointer; display: grid; place-items: center;
+    }
+    .qbtn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .qnum { min-width: 18px; text-align: center; font-weight: 700; font-size: 14px; }
+    .total-bar {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 16px 18px; border-radius: 16px; background: var(--warm); margin-bottom: 14px;
+    }
+    .total-val { font-size: 30px; font-weight: 800; color: var(--ink); }
+
+    footer { padding: 30px 0 84px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .concept-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 100; background: rgba(35,28,22,0.94); color: #fff; backdrop-filter: blur(14px); padding: 10px 18px; border-radius: 999px; font-size: 12.5px; box-shadow: 0 12px 32px rgba(0,0,0,0.22); max-width: calc(100vw - 24px); white-space: nowrap; }
+    .concept-bar a { color: #fcd34d; font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .nav-links { display: none; } .concept-bar { white-space: normal; text-align: center; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>12-14 Hallswelle Parade, Finchley Road, Golders Green, London NW11 0DL</span>
+      <a href="tel:+442084555826" style="color:#fff;text-decoration:none;font-weight:700;">+44 (0)20 8455 5826</a>
+    </div>
+  </div>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Daniel's Bakery &amp; Catering</a>
+      <nav class="nav-links">
+        <a href="#order">Build Platter Order</a>
+        <a href="tel:+442084555826">Call Bakery</a>
+      </nav>
+      <a href="#order" class="btn btn-crust">Order Catering</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Traditional Kosher Bakery · Golders Green, NW11</span>
+          <h1>Handmade bagels, challah &amp; <em>Chanukah platters.</em></h1>
+          <p class="hero-sub">Freshly baked daily in North London. Select your catering platters below to calculate your total and send a structured order directly to our bakery team in one tap.</p>
+          <div class="hero-btns">
+            <a href="tel:+442084555826" class="btn btn-crust">Call 020 8455 5826 →</a>
+            <a href="mailto:order@danielsbakery.co.uk?subject=Catering%20Enquiry" class="btn btn-outline">order@danielsbakery.co.uk</a>
+          </div>
+          <div class="hours-card">
+            <strong>Opening Hours:</strong><br/>
+            Sun–Wed: 6:00 AM – 8:00 PM · Thu: 6:00 AM – 9:00 PM<br/>
+            Fri: 5:00 AM – 1 hour before Shabbat · Sat: Closed
+          </div>
+        </div>
+
+        <div class="order-card" id="order">
+          <h2>Interactive Catering Platter Builder</h2>
+          <p class="sub">No placeholder boxes, no manual typing—pick quantities and send straight to Daniel's.</p>
+          <div class="platter-list" id="pList"></div>
+          <div class="total-bar">
+            <span style="font-size:13px;font-weight:700;color:var(--ink-2);">Estimated Order Total</span>
+            <span class="total-val" id="pTotal">£0.00</span>
+          </div>
+          <a id="pSend" href="mailto:order@danielsbakery.co.uk" class="btn btn-crust" style="width:100%;">Send Structured Order to Daniel's →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="container"><footer><span>© 2026 Daniel's Bakery &amp; Catering · Golders Green, London NW11</span><span>020 8455 5826 · order@danielsbakery.co.uk</span></footer></div>
+  <div class="concept-bar">Interactive Catering Preview for Daniel's Bakery · Crafted by <a href="https://johnworkemail.github.io" target="_blank" rel="noopener">Jhon Studio</a></div>
+
+  <script>
+    const ITEMS = [
+      { id: "bagel_s", name: "Filled Mini Bagels — Small Platter", meta: "22–28 pcs · Closed or Open", price: 30 },
+      { id: "bagel_l", name: "Filled Mini Bagels — Large Platter", meta: "36–40 pcs · Closed or Open", price: 40 },
+      { id: "challa_s", name: "Filled Mini Challa Rolls — Small", meta: "22–25 pcs · Fresh baked", price: 30 },
+      { id: "challa_l", name: "Filled Mini Challa Rolls — Large", meta: "30–35 pcs · Fresh baked", price: 40 },
+      { id: "pita_s", name: "Filled Mini Pita — Small Platter", meta: "20 pcs · Egg, Falafel, Mozzarella, Veg", price: 40 },
+      { id: "pita_l", name: "Filled Mini Pita — Large Platter", meta: "30 pcs · Egg, Falafel, Mozzarella, Veg", price: 50 },
+      { id: "donut_s", name: "Mini Chanukah Doughnuts — Small (25 pcs)", meta: "Seasonal favourites · £35", price: 35 },
+      { id: "donut_l", name: "Mini Chanukah Doughnuts — Large (35 pcs)", meta: "Seasonal favourites · £45", price: 45 },
+      { id: "donut_50", name: "Chanukah Doughnuts Box (50 pcs)", meta: "£1.20 each · Min 50 per type", price: 60 }
+    ];
+    const counts = Object.fromEntries(ITEMS.map(i => [i.id, i.id === "bagel_l" ? 1 : 0]));
+    function render() {
+      document.getElementById("pList").innerHTML = ITEMS.map(i => `
+        <div class="platter">
+          <div><h3>${i.name}</h3><span>${i.meta} · <strong>£${i.price.toFixed(2)}</strong></span></div>
+          <div class="qty">
+            <button type="button" class="qbtn" onclick="adj('${i.id}',-1)">−</button>
+            <span class="qnum">${counts[i.id]}</span>
+            <button type="button" class="qbtn" onclick="adj('${i.id}',1)">+</button>
+          </div>
+        </div>
+      `).join("");
+      let sum = 0; const lines = [];
+      ITEMS.forEach(i => { if (counts[i.id] > 0) { sum += counts[i.id] * i.price; lines.push(`- ${counts[i.id]}x ${i.name} (£${(counts[i.id]*i.price).toFixed(2)})`); } });
+      document.getElementById("pTotal").textContent = "£" + sum.toFixed(2);
+      const subj = `Catering Order Request (£${sum.toFixed(2)})`;
+      const body = `Hi Daniel's Team,\n\nI would like to place a catering order:\n${lines.length ? lines.join("\n") : "- (Please let me know options)"}\n\nEstimated Total: £${sum.toFixed(2)}\nCollection / Delivery Date & Time:\nContact Phone:\n`;
+      document.getElementById("pSend").href = `mailto:order@danielsbakery.co.uk?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    }
+    function adj(id, d) { counts[id] = Math.max(0, counts[id] + d); render(); }
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KP Handyman Services, LLC — Licensed East Valley Handyman (ROC 367743)</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f7f9;
+      --ink: #111317;
+      --ink-2: #454c57;
+      --muted: #6b7483;
+      --copper: #c2591a;
+      --copper-soft: #fdf2eb;
+      --line: rgba(17, 19, 23, 0.09);
+      --shadow: 0 20px 50px rgba(17, 19, 23, 0.07), 0 2px 8px rgba(17, 19, 23, 0.03);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.6; overflow-x: hidden;
+    }
+    .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 44px); }
+
+    /* Zero-overflow mobile-proof header */
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); min-width: 0; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--ink); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0;
+    }
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .brand-text strong { font-size: 14.5px; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-text span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; }
+    .nav-links a:hover { color: var(--copper); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; font-family: inherit;
+      white-space: nowrap; transition: transform 0.35s var(--ease), background 0.25s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: #262b34; transform: translateY(-1.5px); }
+    .btn-copper { background: var(--copper); color: #fff; }
+    .btn-copper:hover { background: #a84912; transform: translateY(-1.5px); }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--ink); background: var(--surface); }
+
+    .hero { padding: clamp(40px, 6vw, 82px) 0; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 0.96fr 1.04fr; gap: clamp(28px, 4.5vw, 56px); align-items: start; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
+      background: var(--copper-soft); color: var(--copper); font-size: 12px; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 { font-weight: 800; font-size: clamp(34px, 4.3vw, 52px); line-height: 1.08; letter-spacing: -0.035em; margin: 0 0 18px; }
+    h1 span { color: var(--muted); }
+    .hero-sub { font-size: 15.5px; color: var(--ink-2); max-width: 480px; margin: 0 0 26px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 14px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    /* Interactive Flat-Rate To-Do List Calculator (with $150 min rule!) */
+    .calc-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .calc-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .calc-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
+    .min-badge { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tab {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
+      font-size: 12.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; font-family: inherit;
+    }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .job-list { display: grid; gap: 8px; margin-bottom: 16px; }
+    .job-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s; font-size: 13.5px;
+    }
+    .job-item.picked { border-color: var(--copper); background: var(--copper-soft); }
+    .job-item strong { color: var(--ink); font-weight: 700; }
+    .total-panel {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .total-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .total-num { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; }
+    .total-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .cta-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    section { padding: clamp(60px, 7vw, 90px) 0; border-bottom: 1px solid var(--line); }
+    .sec-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--copper); margin-bottom: 8px; }
+    .sec-title { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 12px; }
+    .sec-sub { font-size: 15.5px; color: var(--ink-2); max-width: 600px; margin: 0 0 34px; }
+
+    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .p-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .p-card h3 { margin: 0 0 12px; font-size: 17px; font-weight: 800; }
+    .p-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); }
+    .p-row:last-child { border-bottom: 0; }
+    .p-row strong { color: var(--ink); }
+
+    .about-box {
+      background: var(--ink); color: #fff; border-radius: 24px; padding: clamp(28px, 4.5vw, 48px);
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center;
+    }
+    .about-box p { color: rgba(255,255,255,0.78); margin: 10px 0 0; font-size: 15px; }
+
+    footer { padding: 32px 0 84px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    .concept-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 100;
+      background: rgba(17, 19, 23, 0.94); color: #fff; backdrop-filter: blur(14px);
+      padding: 10px 18px; border-radius: 999px; font-size: 12.5px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25); max-width: calc(100vw - 24px); white-space: nowrap;
+    }
+    .concept-bar a { color: #fb923c; font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .price-grid, .about-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 480px) {
+      .btn { padding: 9px 14px; font-size: 13px; }
+      .concept-bar { white-space: normal; text-align: center; border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">KP</span>
+        <span class="brand-text">
+          <strong>KP Handyman Services</strong>
+          <span class="mono">ROC 367743 · East Valley, AZ</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#pricing">Flat-Rate Pricing</a>
+        <a href="#about">About Kyle</a>
+        <a href="#areas">Service Area</a>
+      </nav>
+      <a href="tel:4807790802" class="btn btn-dark mono">480-779-0802</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Licensed, Bonded &amp; Insured · ROC 367743</div>
+          <h1>Straightforward East Valley handyman—<span>flat rates upfront.</span></h1>
+          <p class="hero-sub">
+            Owner-operated by Kyle—no dispatchers, no surprise hourly bills. Text a photo for a same-day flat quote across Mesa, Gilbert, Chandler, Tempe, Queen Creek, Ahwatukee &amp; Scottsdale.
+          </p>
+          <div class="hero-btns">
+            <a href="sms:+14807790802" class="btn btn-copper">Text Kyle a Photo →</a>
+            <a href="tel:4807790802" class="btn btn-outline">Call (480) 779-0802</a>
+          </div>
+          <div class="trust-row mono">
+            <span>✓ MON–SAT 7AM–8PM</span>
+            <span>✓ $150 MIN (WAIVED ON LARGER JOBS)</span>
+            <span>✓ OWNER-OPERATED</span>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-head">
+            <h2>Build Your To-Do List Estimate</h2>
+            <span class="min-badge mono">$150 minimum visit</span>
+          </div>
+          <div class="tabs" id="catTabs"></div>
+          <div class="job-list" id="jobList"></div>
+          <div class="total-panel">
+            <div class="total-top">
+              <span style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;">Estimated Flat Total</span>
+              <span class="total-num mono" id="totalOut">$150</span>
+            </div>
+            <div class="total-sub" id="totalNote">Select 1 or more items above — $150 minimum visit applies (waived once labor exceeds $150).</div>
+          </div>
+          <div class="cta-row">
+            <a id="sendListBtn" href="mailto:kphandymanaz@gmail.com" class="btn btn-dark" style="flex:1;">Email This List to Kyle →</a>
+            <a href="sms:+14807790802" class="btn btn-outline">Text Photo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-kicker">Transparent Flat-Rate Pricing</div>
+        <h2 class="sec-title">Know what it costs before we show up.</h2>
+        <p class="sec-sub">Flat quotes cover labor and standard small parts (you supply the unit/fixture, or Kyle can pick it up). Combine multiple small tasks in one visit to save.</p>
+        <div class="price-grid">
+          <div class="p-card">
+            <h3>Ceiling Fans &amp; Fixtures</h3>
+            <div class="p-row"><span>Standard ceiling fan swap</span><strong class="mono">$150</strong></div>
+            <div class="p-row"><span>Vaulted / 2-story fan swap</span><strong class="mono">$200</strong></div>
+            <div class="p-row"><span>Light-to-fan conversion (rated box)</span><strong class="mono">$300</strong></div>
+            <div class="p-row"><span>Light fixture swap</span><strong class="mono">$150</strong></div>
+            <div class="p-row"><span>Additional unit same visit</span><strong class="mono">$75</strong></div>
+          </div>
+          <div class="p-card">
+            <h3>Mounting &amp; Drywall</h3>
+            <div class="p-row"><span>TV mount up to 55"</span><strong class="mono">$150</strong></div>
+            <div class="p-row"><span>TV mount 65"+ / fireplace</span><strong class="mono">$200</strong></div>
+            <div class="p-row"><span>In-wall cord concealment</span><strong class="mono">+$50</strong></div>
+            <div class="p-row"><span>Drywall patch (small / med / large)</span><strong class="mono">$150–$350</strong></div>
+            <div class="p-row"><span>Furniture assembly (IKEA/Costco)</span><strong class="mono">$150+</strong></div>
+          </div>
+          <div class="p-card">
+            <h3>Doors, Locks &amp; Plumbing</h3>
+            <div class="p-row"><span>Door adjustment / deadbolt install</span><strong class="mono">$75</strong></div>
+            <div class="p-row"><span>Smart lock / interior door slab</span><strong class="mono">$150</strong></div>
+            <div class="p-row"><span>Faucet replacement</span><strong class="mono">$150</strong></div>
+            <div class="p-row"><span>Garbage disposal replacement</span><strong class="mono">$200</strong></div>
+            <div class="p-row"><span>Toilet replacement</span><strong class="mono">$300</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" style="border-bottom:0;">
+      <div class="container">
+        <div class="about-box">
+          <div>
+            <div class="sec-kicker" style="color:#fb923c;">About KP Handyman Services</div>
+            <h2 style="margin:0;font-size:clamp(24px,3.2vw,34px);letter-spacing:-0.025em;">Trained in the trades. Direct with Kyle.</h2>
+            <p>When you call KP Handyman Services (ROC 367743), you talk directly to Kyle—no call center, no random subcontractors. Clean workmanship, anchored hardware that holds weight, and honest flat-rate pricing before any tool comes out of the truck.</p>
+          </div>
+          <div id="areas" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:18px;padding:22px;">
+            <div class="mono" style="font-size:11.5px;color:#fb923c;margin-bottom:8px;">EAST VALLEY SERVICE AREA</div>
+            <div style="font-size:14px;color:rgba(255,255,255,0.88);line-height:1.8;">
+              Mesa · Gilbert · Chandler · Tempe · Queen Creek · Apache Junction · Ahwatukee · Scottsdale
+            </div>
+            <div style="margin-top:14px;font-size:13px;color:rgba(255,255,255,0.7);">
+              Mon–Sat 7am–8pm · <strong style="color:#fff;">(480) 779-0802</strong><br/>kphandymanaz@gmail.com
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container">
+    <footer>
+      <span>© 2026 KP Handyman Services, LLC · Licensed, Bonded &amp; Insured (ROC 367743)</span>
+      <span>(480) 779-0802 · kphandymanaz@gmail.com</span>
+    </footer>
+  </div>
+
+  <div class="concept-bar">
+    Redesign preview for KP Handyman Services (Kyle) · Crafted by <a href="https://johnworkemail.github.io" target="_blank" rel="noopener">Jhon Studio</a>
+  </div>
+
+  <script>
+    const CATS = {
+      "Fans & Lights": [
+        ["Standard ceiling fan swap", 150],
+        ["Vaulted / 2-story fan swap", 200],
+        ["Light-to-fan conversion (rated box)", 300],
+        ["Light fixture swap", 150]
+      ],
+      "Mounting": [
+        ["TV mount up to 55\"", 150],
+        ["TV mount 65\"+ / fireplace", 200],
+        ["In-wall cord concealment", 50],
+        ["Furniture assembly", 150]
+      ],
+      "Drywall": [
+        ["Small drywall patch (<6\")", 150],
+        ["Medium drywall patch (6\"-12\")", 250],
+        ["Large patch / full board", 350],
+        ["Touch-up paint", 150]
+      ],
+      "Doors & Plumbing": [
+        ["Door adjustment / deadbolt", 75],
+        ["Smart lock install & setup", 150],
+        ["Faucet replacement", 150],
+        ["Garbage disposal / Toilet", 200]
+      ]
+    };
+    let activeCat = "Fans & Lights";
+    const picked = new Map();
+
+    function renderCalc() {
+      document.getElementById("catTabs").innerHTML = Object.keys(CATS).map(c =>
+        `<button type="button" class="tab ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+      ).join("");
+      document.getElementById("jobList").innerHTML = CATS[activeCat].map(([name, price]) => {
+        const on = picked.has(name);
+        return `<div class="job-item ${on ? "picked" : ""}" onclick="toggleJob('${name.replace(/'/g,"\\'")}', ${price})">
+          <span>${on ? "✓ " : "+ "}${name}</span><strong class="mono">$${price}</strong>
+        </div>`;
+      }).join("");
+      let sum = 0;
+      picked.forEach(v => sum += v);
+      const effective = sum === 0 ? 150 : Math.max(150, sum);
+      document.getElementById("totalOut").textContent = "$" + effective;
+      const items = [...picked.keys()];
+      document.getElementById("totalNote").textContent = items.length
+        ? `Selected (${items.length}): ${items.join(", ")}`
+        : "Tap items above to estimate your flat total ($150 minimum visit applies).";
+      const subj = `Handyman Quote Request (~$${effective})`;
+      const body = `Hi Kyle,\n\nI used your estimator for:\n${items.length ? items.map(i => "- " + i).join("\n") : "- General handyman task"}\n\nEstimated flat total: ~$${effective}\nCity in East Valley:\nBest phone number:\n`;
+      document.getElementById("sendListBtn").href = `mailto:kphandymanaz@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    }
+    function setCat(c) { activeCat = c; renderCalc(); }
+    function toggleJob(n, p) {
+      if (picked.has(n)) picked.delete(n); else picked.set(n, p);
+      renderCalc();
+    }
+    renderCalc();
+  </script>
+</body>
+</html>
